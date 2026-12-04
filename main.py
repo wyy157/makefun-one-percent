@@ -10,8 +10,8 @@ words — no charging-cable, save-your-work or update gag.
 
 def excuse():
     return (
-        "One percent isn't dying, it's a lifestyle. I choose to go "
-        "out now - dramatically, mid-email, 47 tabs open, zero regrets."
+        "One percent isn't dying, it's a lifestyle. I'm going out "
+        "now — mid-email, 47 tabs open, zero regrets."
     )
 
 
