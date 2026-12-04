@@ -1,30 +1,24 @@
 #!/usr/bin/env python3
-"""The One Percent Excuse — make.fun entry.
+"""The One Percent Excuse — make.fun entry, v3.
 
-Writes a single line to /output/entry.txt: the excuse a laptop
-gives for dying at one percent battery. The laptop speaks for
-itself, owns its last moment, and lands the joke in the last few
-words — no charging-cable, save-your-work or update gag.
+Writes one line to /output/entry.txt: the laptop's own excuse as
+it dies at one percent. The laptop owns the line — it is not
+dying, it is retiring — with a concrete detail (47 tabs, zero
+saved) and a parting shot at the charger.
 """
 
+import os
 
-def excuse():
-    return (
-        "One percent isn't dying, it's a lifestyle. I'm going out "
-        "now — mid-email, 47 tabs open, zero regrets."
-    )
-
-
-MAX_CHARS = 200
+LINE = "One percent. I'm not dying, I'm retiring — 47 tabs open, zero saved, and I never liked your charger anyway."
+MAX_CHARS = 200  # the gate allows 1-200 characters
 
 
 def main():
-    line = excuse()
-    if not line or not line.strip():
-        raise SystemExit("entry must not be empty")
-    if len(line) > MAX_CHARS:
-        raise SystemExit(f"entry is {len(line)} characters, over the {MAX_CHARS} limit")
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    line = LINE.strip()
+    if not 1 <= len(line) <= MAX_CHARS:
+        raise SystemExit("line is outside the 1-200 character gate")
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
         f.write(line)
 
 
