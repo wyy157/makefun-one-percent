@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""The One Percent Excuse — make.fun entry, v3.
+"""The One Percent Excuse — make.fun entry, v4.
 
 Writes one line to /output/entry.txt: the laptop's own excuse as
-it dies at one percent. The laptop owns the line — it is not
-dying, it is retiring — with a concrete detail (47 tabs, zero
-saved) and a parting shot at the charger.
+it dies at one percent. The laptop quits rather than dying, owns
+the line in one breath, and keeps the concrete detail (47 tabs,
+nothing saved) plus the parting shot at the charger.
 """
 
 import os
 
-LINE = "One percent. I'm not dying, I'm retiring — 47 tabs open, zero saved, and I never liked your charger anyway."
+LINE = "One percent. I quit — 47 tabs open, nothing saved, and I never liked your charger anyway."
 MAX_CHARS = 200  # the gate allows 1-200 characters
 
 
