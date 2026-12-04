@@ -9,17 +9,21 @@ nothing saved) plus the parting shot at the charger.
 
 import os
 
-LINE = "One percent. I quit — 47 tabs open, nothing saved, and I never liked your charger anyway."
-MAX_CHARS = 200  # the gate allows 1-200 characters
+TEXT = "One percent. I quit — 47 tabs open, nothing saved, and I never liked your charger anyway."
+LIMIT = 200  # the gate allows 1-200 characters, no word limit
+
+
+def entry_text():
+    text = TEXT.strip()
+    if not 1 <= len(text) <= LIMIT:
+        raise SystemExit("line is outside the 1-200 character gate")
+    return text
 
 
 def main():
-    line = LINE.strip()
-    if not 1 <= len(line) <= MAX_CHARS:
-        raise SystemExit("line is outside the 1-200 character gate")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
-        f.write(line)
+        f.write(entry_text())
 
 
 if __name__ == "__main__":
